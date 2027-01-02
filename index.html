@@ -138,6 +138,10 @@ header{position:sticky;top:0;z-index:60;background:rgba(18,6,31,.88);backdrop-fi
 .gcard.tsuri .go{background:linear-gradient(180deg,#c8f2ff,#5fc8e8);color:#06384a}
 .gcard.hitsu{background:radial-gradient(460px 220px at 88% -40%,rgba(95,211,140,.6),transparent),radial-gradient(320px 200px at 4% 120%,rgba(255,233,168,.4),transparent),linear-gradient(150deg,#14532d,#12061f)}
 .gcard.hitsu .go{background:linear-gradient(180deg,#d8ffe9,#7fe0a8);color:#06381e}
+.gcard.muzan{background:radial-gradient(460px 220px at 88% -40%,rgba(255,32,64,.65),transparent),radial-gradient(320px 200px at 4% 120%,rgba(90,10,30,.8),transparent),linear-gradient(150deg,#2a020d,#0a0208);border-color:rgba(255,77,94,.75)}
+.gcard.muzan .go{background:linear-gradient(180deg,#ffd7dd,#ff4d5e);color:#4a0a18}
+.gcard.pk{background:radial-gradient(460px 220px at 88% -40%,rgba(95,211,140,.6),transparent),radial-gradient(320px 200px at 4% 120%,rgba(255,255,255,.28),transparent),linear-gradient(150deg,#0d4a2c,#06231a)}
+.gcard.pk .go{background:linear-gradient(180deg,#ffffff,#c8f7da);color:#06381e}
 .gcard .gicon{font-size:40px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
 .gcard h3{margin:2px 0 0;font-size:23px;color:#fff}
 .gcard p{margin:0;color:var(--ink-dim);font-size:13.5px;line-height:1.6;flex:1}
@@ -935,6 +939,79 @@ button.die.poker-die:active:not(:disabled){transform:scale(.94)}
   .guess-btn{min-height:48px;font-size:18px}
 }
 
+/* muzan (hidden boss) */
+.panel.muzan-panel{background:radial-gradient(520px 260px at 50% -60px,rgba(255,32,64,.45),transparent 70%),linear-gradient(180deg,#33040f,#14030a);border-color:rgba(255,77,94,.7)}
+.panel.muzan-panel::before{content:"🩸";background:#2a020d;font-size:12px}
+.muzan-title{color:#ffd7dd!important;text-shadow:0 0 18px rgba(255,32,64,.65)}
+.muzan-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:10px 0}
+.muzan-strip .cell{background:rgba(0,0,0,.42);border:1px solid rgba(255,77,94,.5);border-radius:12px;padding:8px 2px;min-width:0}
+.muzan-strip .k{font-size:10.5px;font-weight:900;letter-spacing:.06em;color:#ffb9c4}
+.muzan-strip .v{font-family:"Kaisei Decol",serif;font-size:18px;font-weight:700;color:#fff;line-height:1.3;white-space:nowrap}
+.muzan-strip .v.red{color:#ff8fa0}
+.ally-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 2px}
+.ally-chip{font-size:12px;font-weight:900;border-radius:999px;padding:5px 11px;border:1px solid rgba(127,224,200,.55);
+  background:rgba(0,0,0,.4);color:var(--ink);white-space:nowrap}
+.ally-chip .hits{color:#7fe0c8;letter-spacing:1px}
+.ally-chip.hurt1{border-color:rgba(255,185,196,.8)}
+.ally-chip.hurt1 .hits{color:#ffb9c4}
+.ally-chip.retired{opacity:.42;text-decoration:line-through;filter:grayscale(.7)}
+.ally-chip.joined{border-color:var(--gold);color:var(--gold-bright);box-shadow:0 0 14px rgba(232,193,90,.55)}
+.kata-preview{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 2px}
+.kata-chip{font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px;border:1px solid rgba(232,193,90,.4);
+  background:rgba(0,0,0,.38);color:var(--ink-dim);white-space:nowrap}
+.kata-chip b{color:#fff}
+.kata-chip .cost{color:#ffe9a8;font-weight:900}
+.kata-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(min-width:700px){.kata-grid{grid-template-columns:repeat(3,1fr)}}
+.muzan-kata-btn{text-align:left;border:1px solid rgba(255,77,94,.55);background:rgba(0,0,0,.45);color:var(--ink);
+  border-radius:13px;padding:10px 12px;line-height:1.45;transition:transform .12s}
+.muzan-kata-btn:active:not(:disabled){transform:scale(.97)}
+.muzan-kata-btn .knum{display:block;font-size:10.5px;font-weight:900;letter-spacing:.14em;color:#ffb9c4}
+.muzan-kata-btn .kname{display:block;font-family:"Kaisei Decol",serif;font-weight:700;font-size:16.5px;color:#fff}
+.muzan-kata-btn small{display:block;font-size:11px;font-weight:700;color:var(--ink-dim)}
+.muzan-kata-btn small .cost{color:#ffe9a8;font-weight:900}
+.muzan-kata-btn.big{border-color:#ff8fa0;background:linear-gradient(160deg,rgba(161,18,42,.55),rgba(0,0,0,.5))}
+#muzanDice{gap:8px;min-height:56px}
+#muzanDice .die{width:44px;height:44px;border-radius:11px;padding:7px}
+#muzanDice .die .pip{width:8px;height:8px}
+#muzanDice .die.one .pip.on{width:13px;height:13px}
+@media(max-width:420px){.muzan-strip .v{font-size:15px}.muzan-kata-btn .kname{font-size:15px}}
+
+/* dice PK */
+.panel.pk-panel{background:radial-gradient(520px 260px at 50% -60px,rgba(95,211,140,.42),transparent 70%),linear-gradient(180deg,#0d4a2c,#06231a);border-color:rgba(127,224,168,.65)}
+.panel.pk-panel::before{content:"⚽";background:#0a3a24;font-size:12px}
+.pk-title{color:#d8ffe9!important;text-shadow:0 0 18px rgba(95,211,140,.55)}
+.pk-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:10px 0}
+.pk-strip .cell{background:rgba(0,0,0,.38);border:1px solid rgba(127,224,168,.5);border-radius:12px;padding:8px 2px;min-width:0}
+.pk-strip .k{font-size:10.5px;font-weight:900;letter-spacing:.06em;color:#a8e8c4}
+.pk-strip .v{font-family:"Kaisei Decol",serif;font-size:19px;font-weight:700;color:#fff;line-height:1.3;white-space:nowrap}
+.goal-stage{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:12px 0 4px;border:3px solid #fff;border-radius:6px;overflow:hidden;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px),linear-gradient(180deg,#1d7a4a,#0d4a2c);
+  box-shadow:0 12px 24px rgba(0,0,0,.55),inset 0 0 40px rgba(0,0,0,.35)}
+.goal-zone{position:relative;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border-right:2px solid rgba(255,255,255,.75);padding:10px 4px;text-align:center}
+.goal-zone:last-child{border-right:none}
+.goal-zone .zlabel{font-family:"Kaisei Decol",serif;font-size:21px;font-weight:700;color:rgba(255,255,255,.92);text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.goal-zone .zmark{font-size:30px;line-height:1.25;min-height:38px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
+.goal-zone .zwho{font-size:11px;font-weight:900;color:#d8ffe9;min-height:16px;text-shadow:0 1px 5px rgba(0,0,0,.7)}
+.goal-zone.kick{background:rgba(255,233,168,.22)}
+.goal-zone.gk{background:rgba(255,77,94,.28)}
+.goal-zone.goal{background:rgba(255,233,168,.45)}
+.pk-duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.pk-duel .fighter .tray{min-height:80px}
+.pk-duel .fighter .fname{letter-spacing:.02em;font-size:13.5px;white-space:nowrap}
+.pk-dir-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.pk-dir-btn{border:1px solid rgba(127,224,168,.7);background:rgba(0,0,0,.42);color:#fff;border-radius:15px;
+  padding:14px 4px;font-family:"Kaisei Decol",serif;font-weight:700;font-size:21px;line-height:1.4;transition:transform .12s}
+.pk-dir-btn small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;font-weight:900;color:#a8e8c4}
+.pk-dir-btn:active:not(:disabled){transform:scale(.96)}
+.pk-history{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:8px 0 2px;min-height:34px}
+.pk-history .hchip{font-size:12.5px;font-weight:900;border-radius:999px;padding:5px 11px;
+  border:1px solid rgba(127,224,168,.45);background:rgba(0,0,0,.4);color:var(--ink)}
+.pk-history .hchip.goal{border-color:var(--gold);color:var(--gold-bright)}
+.pk-history .hchip.maou{border-color:rgba(255,143,160,.6);color:#ffd7dd}
+@media(max-width:420px){.pk-strip .v{font-size:15px}.goal-zone{min-height:104px}.pk-duel{gap:8px}}
+
 /* Bulma-style dragon radar mini icon: white round casing, green screen, orange blips, red top button */
 .radar-icon{display:inline-block;width:24px;height:24px;vertical-align:-6px;margin-right:5px;flex:none}
 .radar-icon.big{width:30px;height:30px;vertical-align:-8px}
@@ -1105,6 +1182,13 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(16,5,28,.9
         <p>柱9人から1人を選び、下弦の陸・釜鵺から上弦の壱・黒死牟まで十二鬼月を順に討伐。上弦戦からは味方の柱がランダムで1人参戦（その討伐で最大2人まで）。壱ノ型と参ノ型を使い分け、痣と赫刀で斬り進め。途中撤退で配当確定、欲張れば全滅も。</p>
         <span class="go">討伐に出る →</span>
       </button>
+      <button class="gcard muzan" data-goto="muzan" id="muzanCard" style="display:none">
+        <span class="tag">配当BET×12 ♥+1</span>
+        <span class="gicon">🩸</span>
+        <h3>サイコロ無惨</h3>
+        <p>鬼舞辻無惨との最終決戦。13ターン以内に倒せなければ逃げられる。炭治郎・善逸・伊之助・カナヲと柱5人から1人を選び、原作の型を全部使える。型の数字＝振るサイコロの数で、大きな型ほどコイン消費も大きい。仲間がランダムで攻撃に加わり、無惨の反撃は仲間にも当たる（2回当たると離脱）。</p>
+        <span class="go">最終決戦へ →</span>
+      </button>
       <button class="gcard love" data-goto="love">
         <span class="tag">5連続成功でボーナス</span>
         <span class="gicon">💗</span>
@@ -1174,6 +1258,13 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(16,5,28,.9
         <h3>羊が？匹</h3>
         <p>柵の中の羊を最初によく数えて覚えろ。サイコロを10回振るたび羊は増減するが、途中は見えない。狼は最低でも一度は来て羊を食べ、ゴマが来るかどうかはランダムで、追いかけられて羊が一瞬で逃げる。山羊も1匹混じっているが数に入らない。最後に数字ボタンで匹数を当てろ。ピタリ賞は大報酬、±1匹でも小報酬。途中で1回だけ数え直せるが、使うタイミングで報酬が減る。</p>
         <span class="go">羊を数える →</span>
+      </button>
+      <button class="gcard pk" data-goto="pk">
+        <span class="tag">3セット・配当BET×2</span>
+        <span class="gicon">⚽</span>
+        <h3>サイコロPK</h3>
+        <p>魔王とPK対決。左・中・右を選んでサイコロを1個振れ。魔王と同じ場所を選んだら止められ、違う場所でも出目が魔王より3以上小さいとミスキック。入れてもミスしても攻守交代、3セットやって点の多い方が勝ち。同点はコイン返却。</p>
+        <span class="go">キックオフ →</span>
       </button>
     </div>
     <div class="panel">
@@ -1539,6 +1630,72 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(16,5,28,.9
 
       <div class="result-banner" id="kimeResult"></div>
       <div class="log" id="kimeLog"></div>
+    </div>
+  </section>
+
+  <!-- ===== サイコロ無惨（上弦の壱討伐で解放） ===== -->
+  <section class="screen" id="screen-muzan">
+    <div class="panel muzan-panel">
+      <button class="rules-btn" data-rules="muzan" aria-label="ルール">？</button>
+      <h2 class="section-title muzan-title">🩸 サイコロ無惨</h2>
+      <div class="speech" style="margin:0 0 6px">
+        <img class="face" src="data:image/webp;base64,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" alt="">
+        <div class="bubble" id="muzanSpeech"><b>魔王</b>「黒死牟を斬った者にだけ開く扉だ。鬼の始祖・鬼舞辻無惨。13ターン以内に倒せなければ逃げられるぞ。型を選んで斬り込め」</div>
+      </div>
+      <div class="muzan-strip">
+        <div class="cell"><div class="k">ターン</div><div class="v" id="muzanTurn">13ターン勝負</div></div>
+        <div class="cell"><div class="k">無惨HP</div><div class="v red" id="muzanHpCell">290</div></div>
+        <div class="cell"><div class="k">倒せば</div><div class="v">BET×12 ♥+1</div></div>
+        <div class="cell"><div class="k">型コスト累計</div><div class="v" id="muzanSpent">0枚</div></div>
+      </div>
+      <div class="kime-vs">
+        <div class="fighter me" id="muzanMeBox">
+          <div class="fname" id="muzanMeName">剣士</div>
+          <div class="emblem" id="muzanMeEmblem"></div>
+          <div class="hpbar" id="muzanMeHpBar"><i style="width:100%"></i></div>
+          <div class="hp-num" id="muzanMeHp"></div>
+          <div class="status-chips" id="muzanMeStatus"></div>
+        </div>
+        <div class="fighter maou" id="muzanBossBox">
+          <div class="fname">🩸 鬼舞辻無惨</div>
+          <div class="emblem" id="muzanBossEmblem" style="background:linear-gradient(150deg,#a1122a,#2a020d)">無<span class="eicon">🩸</span></div>
+          <div class="hpbar demon" id="muzanBossHpBar"><i style="width:100%"></i></div>
+          <div class="hp-num" id="muzanBossHp"></div>
+          <div class="ability-line">毎ターン終了時に再生HP+8／反撃はサイコロ2個+5。13ターンで逃走する</div>
+        </div>
+      </div>
+      <div class="opt-label">仲間 ― ランダムで攻撃参加・無惨に2回攻撃されたら離脱</div>
+      <div class="ally-chips" id="muzanAllies"></div>
+      <div class="commentary" id="muzanComment">剣士を選んでBETしろ。型の数字が、そのまま振るサイコロの数になる</div>
+      <div class="dmg-float" id="muzanDmg"></div>
+      <div class="dice-row" id="muzanDice"></div>
+
+      <div id="muzanSetup">
+        <div class="opt-label">剣士を選べ</div>
+        <div class="hashira-grid" id="muzanCharGrid"></div>
+        <div class="opt-label" id="muzanKataPreviewLabel">使える型</div>
+        <div class="kata-preview" id="muzanKataPreview"></div>
+        <div class="bet-row" data-betgroup="muzan"></div>
+        <button class="btn-red" id="muzanStart">🩸 最終決戦開始（13ターン）</button>
+        <div class="paytable">
+          <div><span>無惨を倒す</span><b>BET×12 ♥+1</b></div>
+          <div><span>HP0で敗北</span><b>没収 ♥-1</b></div>
+          <div><span>13ターンで逃走</span><b>没収のみ ♥は減らない</b></div>
+          <div><span>型の数字</span><b>＝振るサイコロの数</b></div>
+          <div><span>参ノ型まで</span><b>コイン消費なし</b></div>
+          <div><span>肆ノ型以上</span><b>数字が大きいほど高額</b></div>
+          <div><span>仲間の攻撃参加</span><b>毎ターン60%・サイコロ3個</b></div>
+          <div><span>仲間の離脱</span><b>無惨に2回攻撃されたら</b></div>
+        </div>
+      </div>
+
+      <div id="muzanPlay" style="display:none">
+        <div class="opt-label">型を選べ ― 数字の数だけサイコロを振る</div>
+        <div class="kata-grid" id="muzanKataGrid"></div>
+      </div>
+
+      <div class="result-banner" id="muzanResult"></div>
+      <div class="log" id="muzanLog"></div>
     </div>
   </section>
 
@@ -2166,6 +2323,70 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(16,5,28,.9
     </div>
   </section>
 
+  <!-- ===== サイコロPK ===== -->
+  <section class="screen" id="screen-pk">
+    <div class="panel pk-panel">
+      <button class="rules-btn" data-rules="pk" aria-label="ルール">？</button>
+      <h2 class="section-title pk-title">⚽ サイコロPK</h2>
+      <div class="speech" style="margin:0 0 6px">
+        <img class="face" src="data:image/webp;base64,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" alt="">
+        <div class="bubble" id="pkSpeech"><b>魔王</b>「PK対決だ。左・中・右を選んでサイコロを振れ。俺と同じ場所なら止めるし、出目が俺より3以上小さければミスキックだ」</div>
+      </div>
+      <div class="pk-strip">
+        <div class="cell"><div class="k">セット</div><div class="v" id="pkSet">0 / 3</div></div>
+        <div class="cell"><div class="k">あなた</div><div class="v" id="pkMeScore">0点</div></div>
+        <div class="cell"><div class="k">魔王</div><div class="v" id="pkMaouScore">0点</div></div>
+        <div class="cell"><div class="k">勝てば</div><div class="v">BET×2</div></div>
+      </div>
+      <div class="goal-stage" id="pkGoal" aria-label="ゴール">
+        <div class="goal-zone" data-zone="0"><span class="zlabel">左</span><span class="zmark"></span><span class="zwho"></span></div>
+        <div class="goal-zone" data-zone="1"><span class="zlabel">中</span><span class="zmark"></span><span class="zwho"></span></div>
+        <div class="goal-zone" data-zone="2"><span class="zlabel">右</span><span class="zmark"></span><span class="zwho"></span></div>
+      </div>
+      <div class="pk-duel">
+        <div class="fighter me" id="pkKickerBox">
+          <div class="fname" id="pkKickerName">キッカー</div>
+          <div class="tray" id="pkKickerDice"></div>
+          <div class="fdiff" id="pkKickerNote">サイコロ1個</div>
+        </div>
+        <div class="fighter maou" id="pkGkBox">
+          <div class="fname" id="pkGkName">キーパー</div>
+          <div class="tray" id="pkGkDice"></div>
+          <div class="fdiff" id="pkGkNote">サイコロ1個</div>
+        </div>
+      </div>
+      <div class="commentary" id="pkComment">3セット、攻守交代でPK対決。点の多い方が勝ち、同点はコイン返却だよ</div>
+      <div class="pk-history" id="pkHistory" aria-label="これまでのキック"></div>
+
+      <div id="pkSetup">
+        <div class="bet-row" data-betgroup="pk"></div>
+        <button class="btn-red" id="pkStart">⚽ キックオフ（3セット）</button>
+        <div class="paytable">
+          <div><span>同じ場所を選ぶ</span><b>止められて失敗</b></div>
+          <div><span>出目が相手より3以上小さい</span><b>ミスキック</b></div>
+          <div><span>それ以外</span><b>ゴール！</b></div>
+          <div><span>攻守交代</span><b>入れてもミスしても</b></div>
+          <div><span>勝ち</span><b>BET×2</b></div>
+          <div><span>同点</span><b>コイン返却</b></div>
+          <div><span>負け</span><b>没収 ♥-1</b></div>
+          <div><span>ゴール成功率</span><b>約56%</b></div>
+        </div>
+      </div>
+
+      <div id="pkPlay" style="display:none">
+        <div class="opt-label" id="pkDirLabel">蹴る方向を選べ</div>
+        <div class="pk-dir-row">
+          <button class="pk-dir-btn" data-pkdir="0">⬅ 左<small>ここへ蹴る</small></button>
+          <button class="pk-dir-btn" data-pkdir="1">⬆ 中<small>ここへ蹴る</small></button>
+          <button class="pk-dir-btn" data-pkdir="2">右 ➡<small>ここへ蹴る</small></button>
+        </div>
+      </div>
+
+      <div class="result-banner" id="pkResult"></div>
+      <div class="log" id="pkLog"></div>
+    </div>
+  </section>
+
   <section class="screen" id="screen-casino">
     <div class="tabs">
       <button class="tab-btn sel" data-tab="mission">🏆 ミッション</button>
@@ -2210,6 +2431,9 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(16,5,28,.9
     <button class="nav-btn" data-goto="kimetsu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 16.5 7.5"/><path d="M14 4l6 6-3.5 1L15 7.5z"/><path d="M3 17l4 4M6.5 14.5l3 3"/></svg>鬼滅
     </button>
+    <button class="nav-btn" data-goto="muzan" id="muzanNav" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c3.5 4.2 6 7.6 6 10.6a6 6 0 1 1-12 0C6 10.6 8.5 7.2 12 3z"/></svg>無惨
+    </button>
     <button class="nav-btn" data-goto="love">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.6 3.5 6.9 5.5 5 8 5c1.7 0 3.2.9 4 2.2C12.8 5.9 14.3 5 16 5c2.5 0 4.5 1.9 4.5 4.6 0 3.6-3.5 6.9-8.5 10.9z"/></svg>ラブラブ
     </button>
@@ -2240,6 +2464,9 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(16,5,28,.9
     <button class="nav-btn" data-goto="hitsu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="10" r="5"/><circle cx="15" cy="9" r="4"/><path d="M7 15v5M13 15v5M18 8l2-2M5 8 3 6"/><circle cx="11" cy="11" r="1" fill="currentColor" stroke="none"/></svg>羊が？匹
     </button>
+    <button class="nav-btn" data-goto="pk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2.2-1.1 3.6h-3.8L9 9.2zM12 3v4M20.5 9l-5.5.2M17.5 19l-3.6-6.2M6.5 19l3.6-6.2M3.5 9l5.5.2"/></svg>PK
+    </button>
     <button class="nav-btn" data-goto="casino">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18h18M4 18 3 8l6 4 3-7 3 7 6-4-1 10"/></svg>カジノ
     </button>
@@ -2267,12 +2494,12 @@ function freshState(){
     coins:1000, hearts:5, maxHearts:7, sound:true,
     skin:"ivory", ownedSkins:["ivory"], ownedItems:[], streak:0, maxStreak:0,
     loveStreak:0, loveBest:0,
-    stats:{bjPlay:0,bjWin:0,just:0,proPlay:0,hr:0,runs:0,slotPlay:0,triple:0,golfPlay:0,golfWin:0,holeInOne:0,hanaPlay:0,hanaWin:0,hanaYaku:0,kimetsuPlay:0,kimetsuKills:0,kimetsuClear:0,kimetsuBest:0,lovePlay:0,loveHits:0,loveFull:0,tokiPlay:0,tokiWin:0,tokiGoma:0,tokiOji:0,tokiBest:0,hlPlay:0,hlWin:0,hlHits:0,hlBest:0,pokerPlay:0,pokerWin:0,pokerBest:0,pokerFour:0,arimaPlay:0,arimaWin:0,arimaSan:0,arimaJoinWin:0,arimaGomaHit:0,golfWin18:0,hanaSanko:0,hanaIno:0,kimeAllyKill:0,kimeAllySurvive:0,kimeAlly2:0,surfPlay:0,surfWin:0,surfClear5:0,surfDouble:0,surfBest:0,dragonPlay:0,dragonBest:0,dragonSix:0,dragonWish:0,hokutoPlay:0,hokutoWin:0,hokutoScar3:0,hokutoHyaku:0,hokutoMusou:0,hokutoBestWounds:99,tsuriPlay:0,tsuriWin:0,tsuriBest:0,tsuriBig:0,tsuriLegend:0,tsuriDobon:0,hitsuPlay:0,hitsuExact:0,hitsuNear:0,hitsuNoCount:0,hitsuWolf:0,hitsuGoma:0,totalWin:0,maxCoins:1000,bailout:0},
+    stats:{bjPlay:0,bjWin:0,just:0,proPlay:0,hr:0,runs:0,slotPlay:0,triple:0,golfPlay:0,golfWin:0,holeInOne:0,hanaPlay:0,hanaWin:0,hanaYaku:0,kimetsuPlay:0,kimetsuKills:0,kimetsuClear:0,kimetsuBest:0,lovePlay:0,loveHits:0,loveFull:0,tokiPlay:0,tokiWin:0,tokiGoma:0,tokiOji:0,tokiBest:0,hlPlay:0,hlWin:0,hlHits:0,hlBest:0,pokerPlay:0,pokerWin:0,pokerBest:0,pokerFour:0,arimaPlay:0,arimaWin:0,arimaSan:0,arimaJoinWin:0,arimaGomaHit:0,golfWin18:0,hanaSanko:0,hanaIno:0,kimeAllyKill:0,kimeAllySurvive:0,kimeAlly2:0,surfPlay:0,surfWin:0,surfClear5:0,surfDouble:0,surfBest:0,dragonPlay:0,dragonBest:0,dragonSix:0,dragonWish:0,hokutoPlay:0,hokutoWin:0,hokutoScar3:0,hokutoHyaku:0,hokutoMusou:0,hokutoBestWounds:99,tsuriPlay:0,tsuriWin:0,tsuriBest:0,tsuriBig:0,tsuriLegend:0,tsuriDobon:0,hitsuPlay:0,hitsuExact:0,hitsuNear:0,hitsuNoCount:0,hitsuWolf:0,hitsuGoma:0,muzanPlay:0,muzanWin:0,muzanEscape:0,muzanFast:0,muzanBestTurn:0,pkPlay:0,pkWin:0,pkPerfect:0,totalWin:0,maxCoins:1000,bailout:0},
     claimed:{}
   };
 }
 const S=freshState();
-const bets={bj:100,pro:100,slot:100,golf:100,hana:100,kimetsu:100,love:100,toki:100,hl:100,poker:100,arima:100,surf:100,dragon:100,hokuto:100,tsuri:100,hitsu:100};
+const bets={bj:100,pro:100,slot:100,golf:100,hana:100,kimetsu:100,muzan:100,love:100,toki:100,hl:100,poker:100,arima:100,surf:100,dragon:100,hokuto:100,tsuri:100,hitsu:100,pk:100};
 
 /* ---------- セーブデータ（localStorage） ---------- */
 const SAVE_KEY="maou-dice-casino-save-v1";
@@ -2391,6 +2618,14 @@ function renderWallet(bump){
 }
 function addCoins(n){S.coins=Math.max(0,S.coins+n);renderWallet("coin");}
 function addHearts(n){S.hearts=Math.max(0,Math.min(S.maxHearts,S.hearts+n));renderWallet("heart");}
+/* サイコロ無惨は上弦の壱・黒死牟を倒した者だけに姿を見せる */
+function muzanUnlocked(){return S.stats.kimetsuClear>0||S.stats.kimetsuBest>=12;}
+function refreshMuzanUnlock(){
+  const on=muzanUnlocked();
+  const card=document.getElementById("muzanCard"),nav=document.getElementById("muzanNav");
+  if(card)card.style.display=on?"":"none";
+  if(nav)nav.style.display=on?"":"none";
+}
 const hasItem=id=>S.ownedItems.includes(id);
 /* ブルマの作ったドラゴンレーダー風ミニアイコン：丸い白い筐体・緑のレーダー画面・オレンジの光点・上の赤いボタン */
 const RADAR_ICON='<svg class="radar-icon" viewBox="0 0 48 48" role="img" aria-label="ドラゴンレーダー">'
@@ -2405,6 +2640,7 @@ const RADAR_ICON='<svg class="radar-icon" viewBox="0 0 48 48" role="img" aria-la
   +'<circle cx="30" cy="32.5" r="1.7" fill="#ffb02e" stroke="#ff7a1a" stroke-width="1"/>'
   +'<path d="M17 43.5h14" stroke="#e8481c" stroke-width="3" stroke-linecap="round"/></svg>';
 function applyAppearance(){
+  refreshMuzanUnlock();
   document.body.className="skin-"+S.skin+(hasItem("mantle")?" mantle":"");
   const hero=$("#heroImg");
   if(hero){
@@ -2479,7 +2715,8 @@ $$("[data-betgroup]").forEach(group=>{
     b.setAttribute("aria-label","ベット"+v);
     b.addEventListener("click",()=>{bets[key]=v;sfx.click();
       group.querySelectorAll(".chip").forEach(c=>c.classList.toggle("sel",c===b));
-      group.querySelector(".bet-now").textContent="BET "+fmt(v)+"枚";saveGame();});
+      group.querySelector(".bet-now").textContent="BET "+fmt(v)+"枚";saveGame();
+      if(key==="muzan"&&typeof muzanRender==="function")muzanRender();});
     group.appendChild(b);
   });
   const now=document.createElement("span");now.className="bet-now";now.textContent="BET "+fmt(bets[key])+"枚";
@@ -2504,6 +2741,8 @@ function bailout(reason){
 
 /* ---------- navigation ---------- */
 function goto(name,tab){
+  if(name==="muzan"&&!muzanUnlocked()){toast("……まだ何もない。まずは鬼滅のサイコロだ");sfx.lose();return;}
+  refreshMuzanUnlock();
   $$(".screen").forEach(s=>s.classList.toggle("active",s.id==="screen-"+name));
   $$(".nav-btn").forEach(b=>b.classList.toggle("sel",b.dataset.goto===name));
   const navIn=$(".nav-in"),selBtn=$('.nav-btn[data-goto="'+name+'"]');
@@ -2514,6 +2753,8 @@ function goto(name,tab){
   if(name==="hokuto")hokutoRender();
   if(name==="tsuri")tsuriRender();
   if(name==="hitsu")hitsuRender();
+  if(name==="muzan")muzanRender();
+  if(name==="pk")pkRender();
   window.scrollTo({top:0,behavior:"smooth"});sfx.click();
 }
 $$("[data-goto]").forEach(b=>b.addEventListener("click",()=>goto(b.dataset.goto,b.dataset.tab)));
@@ -2592,6 +2833,18 @@ const RULES={
    "<b>柱の能力</b>：煉獄（HP半分以下で攻撃+3）／義勇（凪：反撃を1回無効化、下弦全討伐で回復）／しのぶ（毒で毎ターン2ダメージ）／蜜璃（出目が全部+1）／無一郎（反撃を25%で回避・攻撃-1）／天元（会心3倍）／悲鳴嶼（HP高・反撃半減・攻撃-3）／実弥（稀血で反撃-2・攻撃-1）／小芭内（低い出目を1回振り直し、下弦全討伐で回復）。<br><br>"+
    "<b>配当</b>（倒した数で増える。途中<b>撤退</b>すればその時点の配当で確定）<br>"+
    "1体×0.3／2体×0.5／3体×0.7／4体×0.9／5体×1.2／<b>下弦全討伐6体×2</b>／7体×2.6／8体×3.4／9体×4.4／10体×5.6／11体×7／<b>全討伐12体×10</b>（♥+1）"],
+  muzan:["🩸 サイコロ無惨 のルール",
+   "<b>鬼滅のサイコロで上弦の壱・黒死牟を倒した者だけ</b>が挑める最終決戦。鬼の始祖・<b>鬼舞辻無惨（HP290）</b>を<b>13ターン以内</b>に倒せ。倒せなければ無惨は逃げてしまう。<br><br>"+
+   "<b>剣士は9人</b>：炭治郎（ヒノカミ神楽）／善逸（雷）／伊之助（獣）／カナヲ（花）／義勇（水）／実弥（風）／悲鳴嶼（岩）／蜜璃（恋）／小芭内（蛇）。煉獄・しのぶ・無一郎・天元はこの戦いにはいない。<br><br>"+
+   "<b>型</b>：選んだ剣士が原作で使った型を全部使える。<b>型の数字＝振るサイコロの数</b>で、出目の合計（＋剣士ごとの攻撃補正）がダメージ。例えば拾弐ノ型ならサイコロ12個だ。カナヲの終ノ型は7個として振る。<br>"+
+   "<b>型のコイン消費</b>：参ノ型までは無料。<b>肆ノ型以上は数字が大きいほどコインが必要</b>で、消費はBETに比例する（BET100枚なら肆4枚／伍14枚／陸32枚／漆56枚／捌88枚／玖126枚／拾172枚／拾壱224枚／拾弐284枚）。コインが足りない型は使えない。<br><br>"+
+   "<b>仲間</b>：選ばなかった8人が仲間として控えている。毎ターン<b>60%の確率でランダムな1人が攻撃に参加</b>し、サイコロ3個の合計ダメージを与える。<br>"+
+   "<b>無惨の反撃</b>：サイコロ2個+5のダメージ。仲間が参加したターンは、反撃が<b>仲間に当たることもある</b>。仲間は<b>無惨に2回攻撃されたら離脱</b>し、二度と参加しない。<br>"+
+   "<b>再生</b>：無惨は毎ターン終了時に<b>HPが8回復</b>する。ちまちま斬っても追いつかないぞ。<br><br>"+
+   "<b>精算</b><br>"+
+   "・倒せば <b>BET×12（♥+1）</b><br>"+
+   "・剣士のHPが0になれば敗北、<b>BET没収で♥-1</b>（型に使ったコインも戻らない）<br>"+
+   "・13ターンで逃げられたら<b>BET没収のみ、♥は減らない</b>"],
   love:["💗 ラブラブサイコロ のルール",
    "最初に<b>サイコロの数（1・2・3個）</b>を選ぶ難易度設定。数が<b>多いほど簡単</b>（どれか1組でも同じ目になれば成立）だが倍率は低め、<b>1個が一番難しくて倍率が高い</b>。<br>"+
    "・<b>1個</b>：成功約17%／ラブラブ1回で<b>×4</b>／一致したら振れる回数<b>+2</b><br>"+
@@ -2738,7 +2991,16 @@ const RULES={
    "<b>最後に数字ボタンで匹数を選んで当てる</b><br>"+
    "・<b>ピタリ賞</b>：数えなければ <b>BET×5（♥+1）</b>。数えた場合は使ったタイミングで ×4.2〜×1.3<br>"+
    "・<b>±1匹</b>：数えなければ <b>BET×1.5</b>。数えた場合は ×1.3〜×0.5<br>"+
-   "・それ以外は没収で♥-1"]
+   "・それ以外は没収で♥-1"],
+  pk:["⚽ サイコロPK のルール",
+   "魔王と<b>PK対決</b>。あなたが蹴る番と、魔王が蹴る番を交代しながら<b>3セット</b>（合計6本）蹴り合う。<br><br>"+
+   "<b>蹴る番</b>：<b>左・中・右</b>から蹴る場所を選び、サイコロを<b>1個</b>振る。魔王キーパーもランダムで左・中・右を選び、サイコロを1個振る。<br>"+
+   "・魔王と<b>同じ場所</b>を選んだら、止められて失敗<br>"+
+   "・違う場所でも、あなたの出目が魔王より<b>3以上小さい</b>と<b>ミスキック</b>で失敗<br>"+
+   "・それ以外は<b>ゴール</b>（成功率は約56%）<br><br>"+
+   "<b>守る番</b>：魔王が蹴り、あなたがキーパーとして左・中・右を選ぶ。判定は同じで、魔王の出目があなたより3以上小さいと魔王のミスキックだ。<br><br>"+
+   "入れてもミスしても<b>攻守交代</b>。3セット終わって<b>点の多い方が勝ち</b>。<br>"+
+   "配当：勝てば <b>BET×2</b>／同点は<b>コイン返却</b>／負けたら<b>没収で♥-1</b>"]
 };
 $$("[data-rules]").forEach(b=>b.addEventListener("click",()=>{
   const r=RULES[b.dataset.rules];let body=r[1];
@@ -4594,7 +4856,9 @@ function kimeSettle(kind){
     S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);
     S.stats.kimetsuClear++;S.stats.totalWin++;
     html="🏆 十二鬼月全討伐！！配当10倍！<br><span style='font-size:14px'>+"+fmt(payout)+
-      "枚 ／ ♥+1"+(kimeAllyAlive()?" ／ 味方・"+kime.ally.hashira.short+"も生還":"")+(S.streak>=2?" ／ "+S.streak+"連勝中🔥":"")+"</span>";
+      "枚 ／ ♥+1"+(kimeAllyAlive()?" ／ 味方・"+kime.ally.hashira.short+"も生還":"")+(S.streak>=2?" ／ "+S.streak+"連勝中🔥":"")+"</span>"+
+      (S.stats.kimetsuClear===1?"<br><span style='font-size:14px'>🩸 新たな戦い「サイコロ無惨」が解放された！ホームで鬼滅のサイコロの次を見よ</span>":"");
+    refreshMuzanUnlock();
     r.className="result-banner show win";
     kimeSpeech("黒死牟まで斬るとは……！"+kime.hashira.short+"の名は、魔王城に刻まれたぞ");
     kimeLog("🏆 十二鬼月全討伐！配当 +"+fmt(payout)+"枚");
@@ -7259,7 +7523,7 @@ function hitsuResetState(){
   hitsu.wolfSeen=0;hitsu.gomaSeen=false;hitsu.lastEvent=null;hitsu.history=[];
 }
 $("#hitsuStart").addEventListener("click",()=>{
-  if(hitsu.phase==="memorize"||hitsu.phase==="play"||hitsu.phase==="guess"||hitsu.busy)return;
+  if(hitsu.phase==="memorize"||hitsu.phase==="play"||hitsu.phase==="guess"||muzan.phase==="play"||pk.playing||hitsu.busy)return;
   if(!canStart("hitsu"))return;
   hitsuResetState();
   hitsu.bet=bets.hitsu;addCoins(-hitsu.bet);
@@ -7449,6 +7713,480 @@ hitsuRender();
 
 
 
+/* ================= サイコロ無惨（上弦の壱討伐で解放） ================= */
+const MUZAN_MAX_HP=290, MUZAN_REGEN=8, MUZAN_TURNS=13, MUZAN_PAYOUT=12;
+const KANJI_NUM={1:"壱",2:"弐",3:"参",4:"肆",5:"伍",6:"陸",7:"漆",8:"捌",9:"玖",10:"拾",11:"拾壱",12:"拾弐"};
+const MUZAN_CHARS=[
+  {id:"tanjiro",name:"竈門炭治郎",short:"炭治郎",breath:"ヒノカミ神楽",icon:"🎴",kanji:"炭",hp:130,atk:0,
+   color:"#1d6e4a,#0a2e1e",line:"頑張れ炭治郎、頑張れ",
+   kata:[[1,"円舞"],[2,"碧羅の天"],[3,"烈日紅鏡"],[4,"幻日虹"],[5,"火車"],[6,"灼骨炎陽"],[7,"陽華突"],[8,"飛輪陽炎"],[9,"斜陽転身"],[10,"輝輝恩光"],[11,"炎舞"],[12,"円舞一閃"]]},
+  {id:"zenitsu",name:"我妻善逸",short:"善逸",breath:"雷の呼吸",icon:"⚡",kanji:"雷",hp:120,atk:1,
+   color:"#b8862b,#5c3a08",line:"雷の呼吸、壱ノ型",
+   kata:[[1,"霹靂一閃"],[2,"稲魂"],[3,"聚蚊成雷"],[4,"遠雷"],[5,"熱界雷"],[6,"電轟雷轟"],[7,"火雷神"]]},
+  {id:"inosuke",name:"嘴平伊之助",short:"伊之助",breath:"獣の呼吸",icon:"🐗",kanji:"獣",hp:140,atk:0,
+   color:"#5c6e7d,#262e36",line:"猪突猛進！",
+   kata:[[1,"穿ち抜き"],[2,"切り裂き"],[3,"喰い裂き"],[4,"切細裂き"],[5,"狂い裂き"],[6,"乱杭咬み"],[7,"空間識覚"],[8,"爆裂猛進"],[9,"伸・うねり裂き"],[10,"円転旋牙"]]},
+  {id:"kanao",name:"栗花落カナヲ",short:"カナヲ",breath:"花の呼吸",icon:"🌸",kanji:"花",hp:120,atk:1,
+   color:"#e0488a,#6e1440",line:"……行きます",
+   kata:[[2,"御影梅"],[4,"紅花衣"],[5,"徒の芍薬"],[6,"渦桃"],[7,"彼岸朱眼","終ノ型"]]},
+  {id:"giyu",name:"冨岡義勇",short:"義勇",breath:"水の呼吸",icon:"🌊",kanji:"水",hp:130,atk:0,
+   color:"#1d5c8f,#0a2a4a",line:"凪",
+   kata:[[1,"水面斬り"],[2,"水車"],[3,"流流舞い"],[4,"打ち潮"],[5,"干天の慈雨"],[6,"ねじれ渦"],[7,"雫波紋突き"],[8,"滝壺"],[9,"水流飛沫・乱"],[10,"生生流転"],[11,"凪"]]},
+  {id:"sanemi",name:"不死川実弥",short:"実弥",breath:"風の呼吸",icon:"🍃",kanji:"風",hp:125,atk:1,
+   color:"#1f7a4d,#0a3a22",line:"稀血で酔わせてやる",
+   kata:[[1,"塵旋風・削ぎ"],[2,"爪々・科戸風"],[3,"晴嵐風樹"],[4,"昇上砂塵嵐"],[5,"木枯らし颪"],[6,"黒風烟嵐"],[7,"勁風・天狗風"],[8,"初烈風斬り"],[9,"韋駄天台風"]]},
+  {id:"gyomei",name:"悲鳴嶼行冥",short:"悲鳴嶼",breath:"岩の呼吸",icon:"📿",kanji:"岩",hp:150,atk:5,
+   color:"#5c5c6e,#26262e",line:"南無阿弥陀仏",
+   kata:[[1,"蛇紋岩・双極"],[2,"天面砕き"],[3,"岩軀の膚"],[4,"流紋岩・速征"],[5,"瓦輪刑部"]]},
+  {id:"mitsuri",name:"甘露寺蜜璃",short:"蜜璃",breath:"恋の呼吸",icon:"💗",kanji:"恋",hp:125,atk:3,
+   color:"#e0485e,#7d1226",line:"しなる刀で斬る",
+   kata:[[1,"初恋のわななき"],[2,"懊悩巡る恋"],[3,"恋猫しぐれ"],[5,"揺らめく恋情・乱れ爪"],[6,"猫足恋風"]]},
+  {id:"obanai",name:"伊黒小芭内",short:"小芭内",breath:"蛇の呼吸",icon:"🐍",kanji:"蛇",hp:125,atk:5,
+   color:"#3d2a63,#170d2e",line:"鏑丸が弱点を教える",
+   kata:[[1,"委蛇斬り"],[2,"狭頭の毒牙"],[3,"塒締め"],[4,"頸蛇双生"],[5,"蜿蜿長蛇"]]}
+];
+const muzanCharById=id=>MUZAN_CHARS.find(c=>c.id===id);
+function muzanKataLabel(ch,kata){
+  if(kata[2])return kata[2];
+  return KANJI_NUM[kata[0]]+"ノ"+(ch.id==="inosuke"?"牙":"型");
+}
+function muzanKataCost(bet,n){return n<=3?0:Math.ceil(bet*35*(n-3)*(n-3)/1000);}
+const muzan={phase:"setup",busy:false,token:0,bet:0,char:MUZAN_CHARS[0],
+  hp:MUZAN_CHARS[0].hp,mhp:MUZAN_MAX_HP,turn:1,spent:0,seq:0,joinedId:null,allies:[]};
+function muzanResetAllies(){
+  muzan.allies=MUZAN_CHARS.filter(c=>c.id!==muzan.char.id).map(c=>({id:c.id,hits:0}));
+}
+muzanResetAllies();
+function muzanSpeech(html){$("#muzanSpeech").innerHTML="<b>魔王</b>「"+html+"」";}
+function muzanLog(msg){const l=$("#muzanLog");l.innerHTML=msg+"<br>"+l.innerHTML;}
+function muzanComment(t){$("#muzanComment").textContent=t;}
+function muzanDmg(t,cls){const el=$("#muzanDmg");el.textContent=t;el.className="dmg-float"+(cls?" "+cls:"");
+  if(t){void el.offsetWidth;el.classList.add("pop");}}
+function muzanHurt(who){
+  const el=$(who==="me"?"#muzanMeEmblem":"#muzanBossEmblem");
+  el.classList.remove("hurt");void el.offsetWidth;el.classList.add("hurt");
+}
+function muzanBuildSetup(){
+  $("#muzanCharGrid").innerHTML=MUZAN_CHARS.map(c=>
+    '<button class="hashira-btn" data-muzanchar="'+c.id+'">'+
+    '<span class="hicon">'+c.icon+'</span>'+
+    '<span class="hname">'+c.short+'</span>'+
+    '<span class="hbreath">'+c.breath+' ／ HP'+c.hp+'</span>'+
+    '<span class="hab">型'+c.kata.length+'種・最大'+muzanKataLabel(c,c.kata[c.kata.length-1])+
+    (c.atk?' ／ 攻撃+'+c.atk:'')+'</span></button>').join("");
+  $$("#muzanCharGrid .hashira-btn").forEach(b=>b.addEventListener("click",()=>{
+    if(muzan.phase!=="setup"||muzan.busy)return;
+    muzan.char=muzanCharById(b.dataset.muzanchar);
+    muzan.hp=muzan.char.hp;muzanResetAllies();
+    sfx.click();muzanRender();
+  }));
+}
+function muzanRender(){
+  const ch=muzan.char,playing=muzan.phase==="play";
+  const betForCost=playing?muzan.bet:bets.muzan;
+  $$("#muzanCharGrid .hashira-btn").forEach(b=>
+    b.classList.toggle("sel",b.dataset.muzanchar===ch.id));
+  $("#muzanSetup").style.display=playing?"none":"block";
+  $("#muzanPlay").style.display=playing?"block":"none";
+  $("#muzanTurn").textContent=playing?muzan.turn+" / "+MUZAN_TURNS:"13ターン勝負";
+  $("#muzanHpCell").textContent=Math.max(0,muzan.mhp);
+  $("#muzanSpent").textContent=fmt(muzan.spent)+"枚";
+  /* player */
+  $("#muzanMeName").textContent=ch.icon+" "+ch.name+"（"+ch.breath+"）";
+  const meEmb=$("#muzanMeEmblem");
+  meEmb.style.background="linear-gradient(150deg,"+ch.color+")";
+  meEmb.innerHTML=ch.kanji+'<span class="eicon">'+ch.icon+"</span>";
+  const hpPct=Math.max(0,Math.round(muzan.hp/ch.hp*100));
+  const meBar=$("#muzanMeHpBar");
+  meBar.querySelector("i").style.width=hpPct+"%";
+  meBar.classList.toggle("low",muzan.hp<=ch.hp*0.3);
+  $("#muzanMeHp").innerHTML="HP "+Math.max(0,muzan.hp)+" <small>/ "+ch.hp+"</small>";
+  $("#muzanMeStatus").innerHTML=
+    (ch.atk?'<span class="st-chip">攻撃補正 +'+ch.atk+'</span>':"")+
+    (playing?'<span class="st-chip">残り'+(MUZAN_TURNS-muzan.turn+1)+'ターン</span>':"");
+  /* boss */
+  const bossPct=Math.max(0,Math.round(muzan.mhp/MUZAN_MAX_HP*100));
+  $("#muzanBossHpBar").querySelector("i").style.width=bossPct+"%";
+  $("#muzanBossHp").innerHTML="HP "+Math.max(0,muzan.mhp)+" <small>/ "+MUZAN_MAX_HP+"</small>";
+  /* allies */
+  $("#muzanAllies").innerHTML=muzan.allies.map(a=>{
+    const ac=muzanCharById(a.id);
+    const retired=a.hits>=2;
+    const marks=retired?"離脱":(a.hits===1?"●○":"●●");
+    return '<span class="ally-chip'+(retired?" retired":a.hits===1?" hurt1":"")+
+      (muzan.joinedId===a.id?" joined":"")+'">'+ac.icon+" "+ac.short+
+      ' <span class="hits">'+marks+"</span></span>";
+  }).join("");
+  /* kata preview (setup) */
+  $("#muzanKataPreviewLabel").textContent=ch.short+"の型（BET "+fmt(betForCost)+"枚の場合の消費）";
+  $("#muzanKataPreview").innerHTML=ch.kata.map(k=>{
+    const cost=muzanKataCost(betForCost,k[0]);
+    return '<span class="kata-chip"><b>'+muzanKataLabel(ch,k)+" "+k[1]+"</b> 🎲"+k[0]+"個 "+
+      (cost?'<span class="cost">🪙'+fmt(cost)+"</span>":"無料")+"</span>";
+  }).join("");
+  /* kata buttons (play) */
+  if(playing){
+    $("#muzanKataGrid").innerHTML=ch.kata.map((k,i)=>{
+      const cost=muzanKataCost(muzan.bet,k[0]);
+      const afford=S.coins>=cost;
+      return '<button class="muzan-kata-btn'+(k[0]>=8?" big":"")+'" data-muzankata="'+i+'" '+
+        ((muzan.busy||!afford)?"disabled":"")+'>'+
+        '<span class="knum">'+muzanKataLabel(ch,k)+"</span>"+
+        '<span class="kname">'+k[1]+"</span>"+
+        "<small>🎲 サイコロ"+k[0]+"個"+
+        (cost?' ／ <span class="cost">🪙'+fmt(cost)+"枚</span>"+(afford?"":"（不足）"):" ／ 無料")+
+        (ch.atk?" ／ 攻撃+"+ch.atk:"")+"</small></button>";
+    }).join("");
+    $$("#muzanKataGrid .muzan-kata-btn").forEach(b=>b.addEventListener("click",()=>
+      muzanAttack(ch.kata[+b.dataset.muzankata])));
+  }
+}
+function muzanResetState(){
+  muzan.token++;muzan.phase="setup";muzan.busy=false;muzan.bet=0;
+  muzan.hp=muzan.char.hp;muzan.mhp=MUZAN_MAX_HP;muzan.turn=1;
+  muzan.spent=0;muzan.seq=0;muzan.joinedId=null;muzanResetAllies();
+}
+$("#muzanStart").addEventListener("click",()=>{
+  if(muzan.phase!=="setup"||muzan.busy||!muzanUnlocked()||!canStart("muzan"))return;
+  muzanResetState();
+  muzan.bet=bets.muzan;addCoins(-muzan.bet);
+  muzan.phase="play";
+  S.stats.muzanPlay++;
+  $("#muzanResult").className="result-banner";
+  $("#muzanLog").innerHTML="";
+  emptyDice($("#muzanDice"),3,true);
+  muzanDmg("");
+  muzanComment("🩸 鬼舞辻無惨が現れた！13ターン以内に倒せ。"+muzan.char.short+"、型を選べ！");
+  muzanLog("🩸 "+muzan.char.name+"（"+muzan.char.breath+"）出陣 ／ BET "+fmt(muzan.bet)+
+    "枚 ／ 無惨HP"+MUZAN_MAX_HP+"・13ターンで逃走");
+  muzanSpeech(muzan.char.short+"で挑むか。「"+muzan.char.line+"」……"+
+    "無惨は毎ターン再生する。大きな型はコインを食うが、ちまちま斬れば逃げられるぞ");
+  muzanRender();saveGame();sfx.click();
+});
+async function muzanAttack(kata){
+  if(muzan.phase!=="play"||muzan.busy)return;
+  const ch=muzan.char,n=kata[0],cost=muzanKataCost(muzan.bet,n);
+  if(S.coins<cost){toast("コインが足りない！その型は使えない");sfx.lose();return;}
+  const token=muzan.token;
+  muzan.busy=true;muzan.joinedId=null;
+  if(cost>0){addCoins(-cost);muzan.spent+=cost;}
+  /* 炭治郎の型の並び（裏設定） */
+  if(ch.id==="tanjiro"){
+    if(n===muzan.seq+1)muzan.seq++;
+    else muzan.seq=(n===1?1:0);
+  }
+  muzanDmg("");muzanRender();
+  muzanComment(ch.breath+"・"+muzanKataLabel(ch,kata)+"「"+kata[1]+"」！サイコロ"+n+"個！"+
+    (cost?"（🪙"+fmt(cost)+"枚消費）":""));
+  const vals=await rollDiceInto($("#muzanDice"),n,true);
+  if(token!==muzan.token)return;
+  const sum=vals.reduce((a,b)=>a+b,0);
+  const dmg=sum+ch.atk;
+  muzan.mhp-=dmg;
+  muzanHurt("boss");sfx.bat();
+  muzanComment(ch.breath+"・"+muzanKataLabel(ch,kata)+"「"+kata[1]+"」出目 "+vals.join("・")+
+    "（合計"+sum+(ch.atk?"+"+ch.atk:"")+"）→ 無惨に"+dmg+"ダメージ！");
+  muzanLog("⚔️ "+muzanKataLabel(ch,kata)+" "+kata[1]+" "+vals.join("・")+
+    " → 無惨に<b>"+dmg+"</b>ダメージ（無惨HP "+Math.max(0,muzan.mhp)+"）");
+  muzanDmg(dmg+"ダメージ！",dmg>=30?"crit":"");
+  muzanRender();
+  await wait(650);
+  if(token!==muzan.token)return;
+  if(ch.id==="tanjiro"&&muzan.seq>=12){muzanSettle("win",true);return;}
+  if(muzan.mhp<=0){muzanSettle("win",false);return;}
+  /* 仲間の攻撃参加 */
+  const candidates=muzan.allies.filter(a=>a.hits<2);
+  let joined=null;
+  if(candidates.length&&Math.random()<0.6){
+    joined=pick(candidates);
+    muzan.joinedId=joined.id;
+    const ac=muzanCharById(joined.id);
+    muzanComment("🤝 仲間・"+ac.name+"が攻撃に参加した！「"+ac.line+"」");
+    muzanRender();
+    await wait(550);
+    if(token!==muzan.token)return;
+    const av=await rollDiceInto($("#muzanDice"),3,true);
+    if(token!==muzan.token)return;
+    const admg=av.reduce((a,b)=>a+b,0);
+    muzan.mhp-=admg;
+    muzanHurt("boss");sfx.bat();
+    muzanComment("🤝 仲間・"+ac.short+"の攻撃！出目 "+av.join("・")+" → 無惨に"+admg+"ダメージ！");
+    muzanLog("🤝 仲間・"+ac.short+" "+av.join("・")+" → 無惨に<b>"+admg+"</b>ダメージ（無惨HP "+Math.max(0,muzan.mhp)+"）");
+    muzanDmg("仲間 "+admg+"ダメージ！");
+    muzanRender();
+    await wait(600);
+    if(token!==muzan.token)return;
+    if(muzan.mhp<=0){muzanSettle("win",false);return;}
+  }
+  /* 無惨の反撃 */
+  muzanComment("🩸 無惨の反撃！"+(joined?"仲間にも当たるかもしれない……":""));
+  await wait(500);
+  if(token!==muzan.token)return;
+  const cv=await rollDiceInto($("#muzanDice"),2,true);
+  if(token!==muzan.token)return;
+  const cdmg=cv[0]+cv[1]+5;
+  if(joined&&Math.random()<0.5){
+    joined.hits++;
+    const ac=muzanCharById(joined.id);
+    sfx.lose();
+    if(joined.hits>=2){
+      muzanComment("💀 無惨の反撃が仲間・"+ac.short+"に直撃！2回目の被弾で離脱してしまった……");
+      muzanLog("🩸 無惨の反撃 "+cv.join("・")+"+5＝<b>"+cdmg+"</b>（仲間・"+ac.short+" 2回目で離脱）");
+      toast("💀 仲間・"+ac.short+"が離脱した！");
+    }else{
+      muzanComment("🩸 無惨の反撃が仲間・"+ac.short+"に当たった！あと1回で離脱する");
+      muzanLog("🩸 無惨の反撃 "+cv.join("・")+"+5＝<b>"+cdmg+"</b>（仲間・"+ac.short+" 被弾1回目）");
+    }
+    muzanDmg("仲間に反撃 "+cdmg+"！","miss");
+  }else{
+    muzan.hp-=cdmg;
+    muzanHurt("me");sfx.lose();
+    muzanComment("🩸 無惨の反撃！出目 "+cv.join("・")+"+5 → "+ch.short+"に"+cdmg+"ダメージ！");
+    muzanLog("🩸 無惨の反撃 "+cv.join("・")+"+5＝<b>"+cdmg+"</b>（"+ch.short+"HP "+Math.max(0,muzan.hp)+"）");
+    muzanDmg("反撃 "+cdmg+"ダメージ！","miss");
+  }
+  muzanRender();
+  await wait(650);
+  if(token!==muzan.token)return;
+  if(muzan.hp<=0){muzanSettle("death",false);return;}
+  if(muzan.turn>=MUZAN_TURNS){muzanSettle("escape",false);return;}
+  const healed=Math.min(MUZAN_REGEN,MUZAN_MAX_HP-muzan.mhp);
+  if(healed>0){
+    muzan.mhp+=healed;
+    muzanLog("🩸 無惨が再生した。HP+"+healed+"（無惨HP "+muzan.mhp+"）");
+  }
+  muzan.turn++;
+  muzan.joinedId=null;
+  muzan.busy=false;
+  muzanComment(muzan.turn+"ターン目。無惨HP "+muzan.mhp+"／残り"+(MUZAN_TURNS-muzan.turn+1)+
+    "ターン。次の型を選べ！");
+  muzanRender();
+}
+function muzanSettle(kind,seqWin){
+  muzan.phase="setup";muzan.busy=false;muzan.joinedId=null;
+  const r=$("#muzanResult");let html="";
+  if(kind==="win"){
+    const payout=Math.floor(muzan.bet*MUZAN_PAYOUT);
+    addCoins(payout);addHearts(1);
+    S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);
+    S.stats.muzanWin++;S.stats.totalWin++;
+    if(muzan.turn<=8)S.stats.muzanFast++;
+    if(!S.stats.muzanBestTurn||muzan.turn<S.stats.muzanBestTurn)S.stats.muzanBestTurn=muzan.turn;
+    confetti(240);sfx.big();
+    html=(seqWin?"☀️ ヒノカミ神楽、円環――拾参ノ型が無惨を断ち切った！！":"🏆 鬼舞辻無惨を討伐した！！")+
+      "<br><span style='font-size:14px'>"+muzan.turn+"ターン目 ／ BET "+fmt(muzan.bet)+"枚 ×"+MUZAN_PAYOUT+
+      " ＝ 🪙"+fmt(payout)+"枚 ／ ♥+1"+
+      (muzan.spent?" ／ 型コスト累計 "+fmt(muzan.spent)+"枚":"")+
+      (S.streak>=2?" ／ "+S.streak+"連勝中🔥":"")+"</span>";
+    r.className="result-banner show win";
+    muzanComment(seqWin?"☀️ 十二の型が繋がり、十三番目の一撃が無惨を斬った……！":
+      "🏆 無惨が崩れていく……夜明けだ！");
+    muzanSpeech(seqWin?"な、なんだ今の型は……十二の型が全部繋がっただと！？":
+      "鬼の始祖を斬るとは……！お前は本物の剣士だ、配当を持っていけ");
+    muzanLog("🏆 無惨討伐！"+muzan.turn+"ターン目 ／ ×"+MUZAN_PAYOUT+" → 🪙"+fmt(payout)+"枚");
+  }else if(kind==="death"){
+    S.streak=0;addHearts(-1);sfx.lose();
+    html="💀 "+muzan.char.short+"は倒れた……無惨に敗北（"+muzan.turn+"ターン目）"+
+      "<br><span style='font-size:14px'>BET "+fmt(muzan.bet)+"枚没収"+
+      (muzan.spent?" ／ 型コスト累計 "+fmt(muzan.spent)+"枚":"")+" ／ ♥-1</span>";
+    r.className="result-banner show lose";
+    muzanComment("💀 "+muzan.char.short+"が倒れた……無惨は強すぎた");
+    muzanSpeech(pick(["無惨の前では柱もかくや、だな。型のコスト配分を考え直せ",
+      "倒れたか……仲間に反撃を引き受けてもらう運も要るな",
+      "ふはは、鬼の始祖は伊達ではない。また挑んでこい"]));
+    muzanLog("💀 敗北（"+muzan.turn+"ターン目）／ 没収 ／ ♥-1");
+  }else{
+    S.streak=0;S.stats.muzanEscape++;sfx.lose();
+    html="🌫️ 13ターン経過……無惨に逃げられた"+
+      "<br><span style='font-size:14px'>BET "+fmt(muzan.bet)+"枚没収"+
+      (muzan.spent?" ／ 型コスト累計 "+fmt(muzan.spent)+"枚":"")+
+      " ／ ♥は減らない（無惨HP残り"+Math.max(0,muzan.mhp)+"）</span>";
+    r.className="result-banner show lose";
+    muzanComment("🌫️ 無惨が闇に消えた……あと少しだったのに！");
+    muzanSpeech("逃げられたか。再生を上回る火力か、大きな型への投資が足りなかったな。♥は減らん、また挑め");
+    muzanLog("🌫️ 無惨逃走（HP残り"+Math.max(0,muzan.mhp)+"）／ 没収のみ・♥は減らない");
+  }
+  r.innerHTML=html;
+  $("#muzanStart").textContent="🩸 もう一度最終決戦";
+  /* 次の挑戦用に表示を戻す（結果とログは残す） */
+  muzan.hp=muzan.char.hp;muzan.mhp=MUZAN_MAX_HP;muzan.turn=1;muzan.spent=0;muzan.seq=0;
+  muzanResetAllies();
+  muzanRender();checkMissions();
+}
+muzanBuildSetup();
+emptyDice($("#muzanDice"),3,true);
+muzanRender();
+
+/* ================= サイコロPK ================= */
+const PK_DIRS=["左","中","右"];
+const pk={playing:false,busy:false,bet:0,set:1,phase:"kick",me:0,maou:0,history:[],reveal:null};
+function pkSpeech(html){$("#pkSpeech").innerHTML="<b>魔王</b>「"+html+"」";}
+function pkLog(msg){const l=$("#pkLog");l.innerHTML=msg+"<br>"+l.innerHTML;}
+function pkComment(t){$("#pkComment").textContent=t;}
+function pkRender(){
+  $("#pkSet").textContent=((pk.playing||pk.history.length)?pk.set:0)+" / 3";
+  $("#pkMeScore").textContent=pk.me+"点";
+  $("#pkMaouScore").textContent=pk.maou+"点";
+  $("#pkSetup").style.display=pk.playing?"none":"block";
+  $("#pkPlay").style.display=pk.playing?"block":"none";
+  const kickerMe=pk.phase==="kick";
+  $("#pkKickerName").textContent=kickerMe?"⚽ キッカー：あなた":"⚽ キッカー：魔王";
+  $("#pkGkName").textContent=kickerMe?"🧤 キーパー：魔王":"🧤 キーパー：あなた";
+  $("#pkKickerBox").classList.toggle("turn",pk.playing);
+  $("#pkGkBox").classList.toggle("turn",pk.playing);
+  $("#pkDirLabel").textContent=!pk.playing?"方向を選べ"
+    :kickerMe?("第"+pk.set+"セット・あなたのキック。蹴る方向を選べ")
+    :("第"+pk.set+"セット・魔王のキック。守る方向を選べ");
+  $$("#pkPlay .pk-dir-btn").forEach(b=>{
+    b.disabled=pk.busy||!pk.playing;
+    const small=b.querySelector("small");
+    if(small)small.textContent=kickerMe?"ここへ蹴る":"ここを守る";
+  });
+  $$("#pkGoal .goal-zone").forEach(z=>{
+    const i=+z.dataset.zone;
+    z.className="goal-zone";
+    const mark=z.querySelector(".zmark"),who=z.querySelector(".zwho");
+    mark.textContent="";who.textContent="";
+    if(pk.reveal){
+      const isKick=pk.reveal.kickDir===i,isGk=pk.reveal.gkDir===i;
+      if(isKick&&isGk){z.classList.add("gk");mark.textContent="⚽🧤";who.textContent="止めた！";}
+      else if(isKick){z.classList.add(pk.reveal.goal?"goal":"kick");mark.textContent="⚽";
+        who.textContent=pk.reveal.goal?"ゴール！":"ミスキック";}
+      else if(isGk){z.classList.add("gk");mark.textContent="🧤";who.textContent="キーパー";}
+    }
+  });
+  $("#pkHistory").innerHTML=pk.history.map(h=>
+    '<span class="hchip'+(h.goal?" goal":"")+(h.who==="maou"?" maou":"")+'">'+h.text+"</span>").join("");
+}
+function pkResetState(){
+  pk.playing=false;pk.busy=false;pk.bet=0;pk.set=1;pk.phase="kick";
+  pk.me=0;pk.maou=0;pk.history=[];pk.reveal=null;
+}
+$("#pkStart").addEventListener("click",()=>{
+  if(pk.playing||pk.busy||!canStart("pk"))return;
+  pkResetState();
+  pk.bet=bets.pk;addCoins(-pk.bet);
+  pk.playing=true;
+  S.stats.pkPlay++;
+  $("#pkResult").className="result-banner";
+  $("#pkLog").innerHTML="";
+  emptyDice($("#pkKickerDice"),1);
+  emptyDice($("#pkGkDice"),1);
+  $("#pkKickerNote").textContent="サイコロ1個";
+  $("#pkGkNote").textContent="サイコロ1個";
+  pkComment("第1セット、あなたのキック。左・中・右、どこへ蹴る？");
+  pkLog("⚽ キックオフ ／ BET "+fmt(pk.bet)+"枚。3セット、点の多い方が勝ち");
+  pkSpeech("まずはお前のキックだ。俺と同じ場所に蹴れば止めるし、出目が3以上小さければミスキックだぞ");
+  pkRender();saveGame();sfx.click();
+});
+async function pkChoose(dir){
+  if(!pk.playing||pk.busy)return;
+  pk.busy=true;
+  const kickerMe=pk.phase==="kick";
+  const kickDir=kickerMe?dir:rnd(0,2);
+  const gkDir=kickerMe?rnd(0,2):dir;
+  pk.reveal=null;
+  pkComment(kickerMe?"⚽ あなたが"+PK_DIRS[dir]+"へ蹴る！魔王キーパーは……":
+    "⚽ 魔王が蹴る！あなたは"+PK_DIRS[dir]+"を守る……");
+  pkRender();
+  const both=await Promise.all([
+    rollDiceInto($("#pkKickerDice"),1),
+    rollDiceInto($("#pkGkDice"),1)
+  ]);
+  const kickDie=both[0][0],gkDie=both[1][0];
+  $("#pkKickerNote").textContent=(kickerMe?"あなた":"魔王")+"は"+PK_DIRS[kickDir]+"へ・出目"+kickDie;
+  $("#pkGkNote").textContent=(kickerMe?"魔王":"あなた")+"は"+PK_DIRS[gkDir]+"を守る・出目"+gkDie;
+  const same=kickDir===gkDir;
+  const miss=!same&&(gkDie-kickDie>=3);
+  const goal=!same&&!miss;
+  pk.reveal={kickDir:kickDir,gkDir:gkDir,goal:goal};
+  const setLabel="第"+pk.set+"セット";
+  if(goal){
+    if(kickerMe)pk.me++;else pk.maou++;
+    sfx.big();confetti(kickerMe?90:40);
+    pkComment("⚽ ゴール！！"+(kickerMe?"あなた":"魔王")+"が"+PK_DIRS[kickDir]+"へ決めた！（出目"+kickDie+"対"+gkDie+"）");
+    pkLog("⚽ "+setLabel+" "+(kickerMe?"あなた":"魔王")+" "+PK_DIRS[kickDir]+"へゴール！出目"+kickDie+"対"+gkDie+
+      "（あなた"+pk.me+"点・魔王"+pk.maou+"点）");
+    pk.history.push({who:kickerMe?"me":"maou",goal:true,
+      text:(kickerMe?"あなた":"魔王")+" "+PK_DIRS[kickDir]+" ⚽ゴール"});
+  }else if(same){
+    sfx.lose();
+    pkComment("🧤 止めた！"+(kickerMe?"魔王":"あなた")+"キーパーが"+PK_DIRS[gkDir]+"を読んでいた！（出目"+kickDie+"対"+gkDie+"）");
+    pkLog("🧤 "+setLabel+" "+(kickerMe?"あなた":"魔王")+"の"+PK_DIRS[kickDir]+"を"+(kickerMe?"魔王":"あなた")+
+      "がセーブ。出目"+kickDie+"対"+gkDie+"（あなた"+pk.me+"点・魔王"+pk.maou+"点）");
+    pk.history.push({who:kickerMe?"me":"maou",goal:false,
+      text:(kickerMe?"あなた":"魔王")+" "+PK_DIRS[kickDir]+" 🧤セーブ"});
+  }else{
+    sfx.lose();
+    pkComment("💨 ミスキック！"+(kickerMe?"あなた":"魔王")+"の出目"+kickDie+"がキーパーの"+gkDie+"より3以上小さい……枠の外へ！");
+    pkLog("💨 "+setLabel+" "+(kickerMe?"あなた":"魔王")+" ミスキック。出目"+kickDie+"対"+gkDie+
+      "（あなた"+pk.me+"点・魔王"+pk.maou+"点）");
+    pk.history.push({who:kickerMe?"me":"maou",goal:false,
+      text:(kickerMe?"あなた":"魔王")+" "+PK_DIRS[kickDir]+" 💨ミス"});
+  }
+  pkRender();
+  await wait(1250);
+  if(kickerMe){
+    pk.phase="defend";pk.busy=false;
+    emptyDice($("#pkKickerDice"),1);emptyDice($("#pkGkDice"),1);
+    $("#pkKickerNote").textContent="サイコロ1個";$("#pkGkNote").textContent="サイコロ1個";
+    pkComment("攻守交代。第"+pk.set+"セット、魔王のキック。左・中・右、どこを守る？");
+  }else if(pk.set>=3){
+    pkFinish();
+    return;
+  }else{
+    pk.set++;pk.phase="kick";pk.busy=false;
+    emptyDice($("#pkKickerDice"),1);emptyDice($("#pkGkDice"),1);
+    $("#pkKickerNote").textContent="サイコロ1個";$("#pkGkNote").textContent="サイコロ1個";
+    pkComment("第"+pk.set+"セット、あなたのキック。現在あなた"+pk.me+"点・魔王"+pk.maou+"点。どこへ蹴る？");
+  }
+  pkRender();
+}
+$$("#pkPlay .pk-dir-btn").forEach(b=>b.addEventListener("click",()=>pkChoose(+b.dataset.pkdir)));
+function pkFinish(){
+  pk.playing=false;pk.busy=false;
+  const r=$("#pkResult");let html="";
+  if(pk.me>pk.maou){
+    const payout=pk.bet*2;
+    addCoins(payout);
+    S.stats.pkWin++;S.stats.totalWin++;
+    if(pk.me>=3)S.stats.pkPerfect++;
+    S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);
+    confetti(150);sfx.big();
+    html="🏆 PK対決に勝った！ あなた"+pk.me+"点 − 魔王"+pk.maou+"点"+
+      "<br><span style='font-size:14px'>BET "+fmt(pk.bet)+"枚 ×2 ＝ 🪙"+fmt(payout)+"枚ゲット！"+
+      (pk.me>=3?" ／ 3本全部決めた完全試合！":"")+
+      (S.streak>=2?" ／ "+S.streak+"連勝中🔥":"")+"</span>";
+    r.className="result-banner show win";
+    pkComment("🏆 あなたの勝ち！"+pk.me+"対"+pk.maou+"で魔王を下した！");
+    pkSpeech(pk.me>=3?"3本全部決めるとは……完敗だ、配当を持っていけ":
+      "ぐぬぬ、PKで負けるとは。次は全部止めてやる");
+    pkLog("🏆 勝利 "+pk.me+"対"+pk.maou+" ／ ×2 → 🪙"+fmt(payout)+"枚");
+  }else if(pk.me===pk.maou){
+    addCoins(pk.bet);sfx.coin();
+    html="🤝 同点！ あなた"+pk.me+"点 − 魔王"+pk.maou+"点"+
+      "<br><span style='font-size:14px'>コイン"+fmt(pk.bet)+"枚を返却する</span>";
+    r.className="result-banner show";
+    pkComment("🤝 同点で決着つかず。コインは返却だよ");
+    pkSpeech("同点か。コインは返してやる、もう一勝負どうだ？");
+    pkLog("🤝 同点 "+pk.me+"対"+pk.maou+" ／ コイン返却");
+  }else{
+    S.streak=0;addHearts(-1);sfx.lose();
+    html="💀 PK対決に敗れた…… あなた"+pk.me+"点 − 魔王"+pk.maou+"点"+
+      "<br><span style='font-size:14px'>BET "+fmt(pk.bet)+"枚没収 ／ ♥-1</span>";
+    r.className="result-banner show lose";
+    pkComment("💀 魔王の勝ち。"+pk.me+"対"+pk.maou+"で敗れた……");
+    pkSpeech("ふはは、俺のキックは止められまい。♥を1つもらっていくぞ");
+    pkLog("💀 敗北 "+pk.me+"対"+pk.maou+" ／ 没収 ／ ♥-1");
+  }
+  r.innerHTML=html;
+  $("#pkStart").textContent="⚽ もう一度PK対決";
+  pkRender();checkMissions();
+}
+emptyDice($("#pkKickerDice"),1);
+emptyDice($("#pkGkDice"),1);
+pkRender();
+
 /* ================= ミッション / ショップ / ランキング ================= */
 const MISSIONS=[
   {id:"m1",t:"魔王に初勝利",d:"サイコロBJで1回勝つ",goal:1,get:()=>S.stats.bjWin,reward:100},
@@ -7504,10 +8242,18 @@ const MISSIONS=[
   {id:"m47",t:"数えずピタリ",d:"羊が？匹で数えるボタンを使わずにピタリ賞を当てる",goal:1,get:()=>S.stats.hitsuNoCount,reward:1000},
   {id:"m48",t:"狼にも負けず",d:"羊が？匹でピタリ賞か±1匹を累計5回当てる",goal:5,get:()=>S.stats.hitsuExact+S.stats.hitsuNear,reward:500},
   {id:"m49",t:"ゴマに追われて",d:"羊が？匹でゴマに羊を追いかけられる",goal:1,get:()=>S.stats.hitsuGoma,reward:300},
+  {id:"m50",t:"PK初勝利",d:"サイコロPKで魔王に勝つ",goal:1,get:()=>S.stats.pkWin,reward:300},
+  {id:"m51",t:"PK完全試合",d:"サイコロPKで3本全部決めて勝つ",goal:1,get:()=>S.stats.pkPerfect,reward:800},
+  {id:"m52",t:"無惨討伐",d:"サイコロ無惨で鬼舞辻無惨を倒す",goal:1,get:()=>S.stats.muzanWin,reward:1000,muzanOnly:true},
+  {id:"m53",t:"夜明けの剣士",d:"サイコロ無惨で8ターン以内に無惨を倒す",goal:1,get:()=>S.stats.muzanFast,reward:1500,muzanOnly:true},
+  {id:"m54",t:"真・真・カジノ全制覇",d:"18ゲームすべてを1回ずつプレイする",goal:18,muzanOnly:true,
+   get:()=>(S.stats.bjPlay>0)+(S.stats.proPlay>0)+(S.stats.slotPlay>0)+(S.stats.golfPlay>0)+
+     (S.stats.hanaPlay>0)+(S.stats.kimetsuPlay>0)+(S.stats.muzanPlay>0)+(S.stats.lovePlay>0)+(S.stats.tokiPlay>0)+
+     (S.stats.hlPlay>0)+(S.stats.pokerPlay>0)+(S.stats.arimaPlay>0)+(S.stats.surfPlay>0)+(S.stats.dragonPlay>0)+(S.stats.hokutoPlay>0)+(S.stats.tsuriPlay>0)+(S.stats.hitsuPlay>0)+(S.stats.pkPlay>0),reward:1000},
 ];
 function checkMissions(){
   saveGame();
-  const ready=MISSIONS.filter(m=>!S.claimed[m.id]&&m.get()>=m.goal);
+  const ready=MISSIONS.filter(m=>(!m.muzanOnly||muzanUnlocked())&&!S.claimed[m.id]&&m.get()>=m.goal);
   if(ready.length)toast("🏆 ミッション達成！「"+ready[0].t+"」報酬を受け取れるぞ");
   if($("#screen-casino").classList.contains("active"))renderCasino();
 }
@@ -7568,7 +8314,7 @@ function renderCasino(){
   saveGame();
   /* missions */
   $("#tab-mission").innerHTML='<div class="panel"><h2 class="section-title">🏆 ミッション</h2>'+
-    MISSIONS.map(m=>{
+    MISSIONS.filter(m=>!m.muzanOnly||muzanUnlocked()).map(m=>{
       const cur=Math.min(m.get(),m.goal),done=m.get()>=m.goal,claimed=S.claimed[m.id];
       return '<div class="list-item"><div class="grow"><div class="t">'+
         (claimed?"✅ ":done?"🎁 ":"")+m.t+'</div><div class="d">'+m.d+'（'+fmt(cur)+' / '+fmt(m.goal)+
@@ -7726,8 +8472,13 @@ function renderCasino(){
      ["北斗最少の傷",st.hokutoBestWounds<=6?st.hokutoBestWounds+"つ":"—"],
      ["無想転生",st.hokutoMusou],
      ["釣りコロ最高点",st.tsuriBest+"点"],["伝説の魚",st.tsuriLegend],["ドボン回数",st.tsuriDobon],
-     ["羊ピタリ賞",st.hitsuExact],["羊±1匹",st.hitsuNear],["数えずピタリ",st.hitsuNoCount]
-    ].map(x=>'<div class="cell"><div class="k">'+x[0]+'</div><div class="v"'+
+     ["羊ピタリ賞",st.hitsuExact],["羊±1匹",st.hitsuNear],["数えずピタリ",st.hitsuNoCount],
+     ["PK勝利",st.pkWin],["PK完全試合",st.pkPerfect]
+    ].concat(muzanUnlocked()?[
+     ["無惨討伐",st.muzanWin],
+     ["無惨最速",st.muzanBestTurn?st.muzanBestTurn+"ターン":"—"],
+     ["無惨逃走",st.muzanEscape]
+    ]:[]).map(x=>'<div class="cell"><div class="k">'+x[0]+'</div><div class="v"'+
       (String(x[1]).length>6?" style='font-size:15px;line-height:1.5'":"")+'>'+x[1]+"</div></div>").join("")+
     "</div></div>";
 }
@@ -7855,6 +8606,26 @@ $("#resetDataBtn").addEventListener("click",()=>{
   hitsuSpeech("柵の中の羊をよく数えて覚えろ。サイコロを10回振る間、羊は増えたり減ったりするが途中は見えん。狼も来るぞ。最後に何匹か当ててみせよ。山羊は数に入らん");
   emptyDice($("#hitsuDice"),1);
   hitsuRender();
+  muzanResetState();
+  $("#muzanStart").textContent="🩸 最終決戦開始（13ターン）";
+  $("#muzanResult").className="result-banner";
+  $("#muzanLog").innerHTML="";
+  muzanComment("剣士を選んでBETしろ。型の数字が、そのまま振るサイコロの数になる");
+  muzanSpeech("黒死牟を斬った者にだけ開く扉だ。鬼の始祖・鬼舞辻無惨。13ターン以内に倒せなければ逃げられるぞ。型を選んで斬り込め");
+  emptyDice($("#muzanDice"),3,true);
+  muzanDmg("");
+  muzanRender();
+  pkResetState();
+  $("#pkStart").textContent="⚽ キックオフ（3セット）";
+  $("#pkResult").className="result-banner";
+  $("#pkLog").innerHTML="";
+  pkComment("3セット、攻守交代でPK対決。点の多い方が勝ち、同点はコイン返却だよ");
+  pkSpeech("PK対決だ。左・中・右を選んでサイコロを振れ。俺と同じ場所なら止めるし、出目が俺より3以上小さければミスキックだ");
+  $("#pkKickerNote").textContent="サイコロ1個";
+  $("#pkGkNote").textContent="サイコロ1個";
+  emptyDice($("#pkKickerDice"),1);
+  emptyDice($("#pkGkDice"),1);
+  pkRender();
   $("#pokerResult").className="result-banner";
   $("#pokerLog").innerHTML="";
   $("#pokerComment").textContent="魔王とサイコロ6個ずつ、役の強さで勝負だよ";
